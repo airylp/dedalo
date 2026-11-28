@@ -839,7 +839,7 @@ impl App {
                 }
                 if matches!(self.p.tipo, Tipo::Espiral | Tipo::EspiralDensa) {
                     let movido = self.p.espiral.centro.is_some();
-                    fila_bloque(ui, t!("Origen"), Some(t!("Dónde empieza la espiral: arrastra el punto sobre la hoja (doble clic en él = automático)")), |ui| {
+                    fila_bloque(ui, t!("Origen"), Some(t!("Dónde empieza la espiral: clic derecho en la hoja o arrastra el punto (doble clic en él = automático)")), |ui| {
                         ui.vertical(|ui| {
                             if movido {
                                 ui.horizontal(|ui| {
@@ -851,7 +851,7 @@ impl App {
                             } else {
                                 ui.label(if self.p.tipo == Tipo::EspiralDensa && self.p.retrato { t!("Automático (la cara)") } else { t!("Automático (el centro)") });
                             }
-                            ui.label(RichText::new(t!("Arrastra el punto ⊕ sobre la hoja")).small().weak());
+                            ui.label(RichText::new(t!("Clic derecho en la hoja o arrastra el punto ⊕")).small().weak());
                         });
                     });
                 }
@@ -1012,7 +1012,11 @@ impl App {
         let resp = ui.interact(vista, egui::Id::NULL.with("dedalo_hoja"), Sense::click_and_drag());
         let mut centro = self.centro.unwrap_or(pos2(pag.ancho / 2.0, pag.alto / 2.0));
         let escala_de = |z: f32| base * z;
-        if resp.dragged() {
+        // En las espirales, el botón derecho (clic o arrastre) pone el origen bajo el puntero.
+        let es_espiral = matches!(self.p.tipo, Tipo::Espiral | Tipo::EspiralDensa);
+        let derecho = es_espiral && (resp.secondary_clicked() || resp.dragged_by(egui::PointerButton::Secondary));
+        let origen_a = if derecho { resp.interact_pointer_pos() } else { None };
+        if resp.dragged() && !derecho {
             centro -= resp.drag_delta() / escala_de(self.zoom);
             self.centro = Some(centro);
         }
@@ -1141,7 +1145,11 @@ impl App {
             let c = a_px(o.0, o.1);
             let resp = ui.interact(Rect::from_center_size(c, vec2(24.0, 24.0)), egui::Id::NULL.with("dedalo_origen"), Sense::click_and_drag());
             let mut c = c;
-            if resp.dragged() {
+            if let Some(p) = origen_a {
+                c = p;
+                let (u, v) = ((c.x - area.min.x) / area.width(), (c.y - area.min.y) / area.height());
+                self.p.espiral.centro = Some((u.clamp(0.0, 1.0), v.clamp(0.0, 1.0)));
+            } else if resp.dragged() {
                 c += resp.drag_delta();
                 let (u, v) = ((c.x - area.min.x) / area.width(), (c.y - area.min.y) / area.height());
                 self.p.espiral.centro = Some((u.clamp(0.0, 1.0), v.clamp(0.0, 1.0)));
@@ -1155,7 +1163,7 @@ impl App {
             painter.circle(c, r, Color32::WHITE.gamma_multiply(0.9), Stroke::new(2.0, acento));
             painter.line_segment([c - vec2(r + 4.0, 0.0), c + vec2(r + 4.0, 0.0)], Stroke::new(1.5, acento));
             painter.line_segment([c - vec2(0.0, r + 4.0), c + vec2(0.0, r + 4.0)], Stroke::new(1.5, acento));
-            resp.on_hover_cursor(egui::CursorIcon::Grab).on_hover_text(t!("Origen de la espiral: arrastra para moverlo (doble clic = automático)"));
+            resp.on_hover_cursor(egui::CursorIcon::Grab).on_hover_text(t!("Origen de la espiral: arrástralo o haz clic derecho en la hoja (doble clic = automático)"));
         }
         // Medidas.
         let txt = tf!("{w} × {h} mm", w = format!("{:.0}", area_mm.0), h = format!("{:.0}", area_mm.1));

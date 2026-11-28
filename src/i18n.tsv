@@ -214,12 +214,12 @@ Grosor de la línea en lo blanco	Line thickness in white areas	Épaisseur du tra
 Blanco mínimo	Minimum white	Blanc minimal
 Lo menos que queda de blanco entre dos vueltas en lo negro	The least white left between two turns in black areas	Le minimum de blanc entre deux tours dans le noir
 Origen	Origin	Origine
-Dónde empieza la espiral: arrastra el punto sobre la hoja (doble clic en él = automático)	Where the spiral starts: drag the point on the sheet (double-click it = automatic)	Où commence la spirale : fais glisser le point sur la feuille (double clic dessus = automatique)
+Dónde empieza la espiral: clic derecho en la hoja o arrastra el punto (doble clic en él = automático)	Where the spiral starts: right-click on the sheet or drag the point (double-click it = automatic)	Où commence la spirale : clic droit sur la feuille ou fais glisser le point (double clic dessus = automatique)
 Automático (la cara)	Automatic (the face)	Automatique (le visage)
 Automático (el centro)	Automatic (the center)	Automatique (le centre)
 Movido a mano	Moved by hand	Déplacée à la main
 Automático	Automatic	Automatique
 Parar al abarcar el rostro	Stop once the face is covered	S’arrêter une fois le visage couvert
-Origen de la espiral: arrastra para moverlo (doble clic = automático)	Spiral origin: drag to move it (double-click = automatic)	Origine de la spirale : fais-la glisser (double clic = automatique)
+Origen de la espiral: arrástralo o haz clic derecho en la hoja (doble clic = automático)	Spiral origin: drag it or right-click on the sheet (double-click = automatic)	Origine de la spirale : fais-la glisser ou clic droit sur la feuille (double clic = automatique)
 Vueltas de {a} a {b} mm	Turns from {a} to {b} mm	Tours de {a} à {b} mm
-Arrastra el punto ⊕ sobre la hoja	Drag the ⊕ point on the sheet	Fais glisser le point ⊕ sur la feuille
+Clic derecho en la hoja o arrastra el punto ⊕	Right-click on the sheet or drag the ⊕ point	Clic droit sur la feuille ou fais glisser le point ⊕
