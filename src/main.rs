@@ -7,6 +7,7 @@ mod app;
 mod contorno;
 mod ejemplos;
 mod espiral;
+mod descarga;
 mod estilo;
 mod flujo;
 mod icon;
