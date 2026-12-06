@@ -49,14 +49,14 @@ fn main() -> eframe::Result {
     // En modo captura (pruebas) la ventana no se activa: no roba el teclado.
     let testing = std::env::var_os("DEDALO_SCREENSHOT").is_some();
     let options = eframe::NativeOptions {
-        viewport: eframe::egui::ViewportBuilder::default()
+        viewport: icon::con_icono(eframe::egui::ViewportBuilder::default()
             .with_active(!testing)
             .with_title("dedalo")
             .with_app_id("dedalo")
             .with_inner_size([1200.0, 800.0])
             .with_min_inner_size([820.0, 560.0])
             .with_drag_and_drop(true)
-            .with_icon(std::sync::Arc::new(icon::app_icon())),
+            ),
         persist_window: !testing,
         ..Default::default()
     };

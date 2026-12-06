@@ -157,6 +157,8 @@ colocar_app() {
     fi
     rm -rf "$destino/Dedalo.app"
     mv "$src" "$destino/Dedalo.app"
+    # Fecha nueva: Finder, el Dock y Launchpad vuelven a leer el ícono (si no, a ratos muestran el de la caché o uno genérico).
+    touch "$destino/Dedalo.app" "$destino/Dedalo.app/Contents/Info.plist" 2>/dev/null || true
     /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$destino/Dedalo.app" 2>/dev/null || true
     ruta="$destino/Dedalo.app"
     if [ "$abierta" = 1 ]; then open "$ruta" || true; fi
